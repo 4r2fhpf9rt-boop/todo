@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">✓ Todo</h1>
+        <p class="date" id="currentDate"></p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="테마 전환">🌙</button>
+    </header>
+
+    <main class="main">
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalCount">0</span>
+          <span class="stat-label">전체</span>
+        </div>
+        <div class="stat-card active">
+          <span class="stat-number" id="activeCount">0</span>
+          <span class="stat-label">진행중</span>
+        </div>
+        <div class="stat-card completed">
+          <span class="stat-number" id="completedCount">0</span>
+          <span class="stat-label">완료</span>
+        </div>
+      </div>
+
+      <div class="add-todo-card">
+        <div class="input-row">
+          <input type="text" id="todoInput" placeholder="새 할 일을 입력하세요..." class="todo-input">
+          <button class="add-btn" id="addBtn">추가</button>
+        </div>
+        <div class="input-options">
+          <div class="priority-selector">
+            <label>우선순위:</label>
+            <button class="priority-btn" data-priority="high">높음</button>
+            <button class="priority-btn active" data-priority="medium">보통</button>
+            <button class="priority-btn" data-priority="low">낮음</button>
+          </div>
+          <div class="date-selector">
+            <label for="dueDateInput">마감일:</label>
+            <input type="date" id="dueDateInput" class="date-input">
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="active">진행중</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="검색..." class="search-input">
+        </div>
+      </div>
+
+      <div class="todo-list" id="todoList">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-icon">📝</p>
+          <p class="empty-text">할 일이 없습니다. 새 할 일을 추가해보세요!</p>
+        </div>
+      </div>
+
+      <div class="bulk-actions" id="bulkActions">
+        <button class="bulk-btn" id="clearCompleted">완료 항목 삭제</button>
+        <button class="bulk-btn danger" id="clearAll">전체 삭제</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
